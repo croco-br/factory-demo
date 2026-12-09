@@ -1,3 +1,9 @@
 version: "2"
 linters:
+  # standard = errcheck, govet, ineffassign, staticcheck, unused
   default: standard
+formatters:
+  # gofumpt is the [WF-2] format gate; run via `golangci-lint fmt --diff`
+  # or standalone `gofumpt -l .` (exit 0 always — the file list is the signal).
+  enable:
+    - gofumpt

@@ -1,2 +1,4 @@
 .gocache/
 coverage.out
+/factory-demo
+.DS_Store

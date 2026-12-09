@@ -5,18 +5,16 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"time"
+
+	"github.com/croco-br/factory-demo/internal/store"
 )
 
 func main() {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte("ok\n"))
-	})
 	srv := &http.Server{
 		Addr:              ":8080",
-		Handler:           mux,
-		ReadHeaderTimeout: 5_000_000_000,
+		Handler:           routes(store.New()),
+		ReadHeaderTimeout: 5 * time.Second,
 	}
 	slog.Info("listening", "addr", srv.Addr)
 	if err := srv.ListenAndServe(); err != nil {

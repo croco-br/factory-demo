@@ -1,0 +1,29 @@
+# Repo-level gate configuration for factory-demo.
+#
+# Merge semantics ([WF-3]): this file is target-repo config the Factory merges
+# one-directionally over its built-in defaults — values here may add or
+# tighten gates, never loosen or remove a mandatory one. This file pins the
+# [WF-5] mandatory set explicitly; it grants no bypasses (no WAIVED flow in
+# the slice, [WF-5]).
+version: 1
+
+gates:
+  coverage:
+    # Block below this share of covered lines ([WF-5]: 80% lines).
+    lines_min: 80
+
+  sast:
+    # Semgrep CE, full scan; these severities block ([WF-5]).
+    tool: semgrep
+    block_severities: [critical, high, medium]
+
+  dependencies:
+    # osv-scanner v2 over the populated lockfile (go.sum); these severities
+    # block. A missing or unparsable lockfile is an ERROR, never a PASS.
+    tool: osv-scanner
+    block_severities: [critical, high, medium]
+
+  secrets:
+    # gitleaks v8, full history scan; any leak blocks.
+    tool: gitleaks
+    mode: full
